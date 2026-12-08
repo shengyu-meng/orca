@@ -26,10 +26,12 @@ export type AcpModelDiscovery =
   | AcpSessionModelDiscovery
   | { kind: 'unavailable'; reason: string }
 
-/** Needs session deletion, disposable storage or `discardSession` to leave no history behind. */
+/** A listing must be able to leave no history behind. */
 export type AcpSessionModelDiscovery = {
   kind: 'session'
   listingNamesConfiguredModel: boolean
+  /** Opening and setting options on a reserved session writes no history before its first prompt. */
+  reservesUntilPrompt?: true
   /** Providers that copy account data into a listing own its temporary storage and cleanup. */
   createSessionFolder?(dataDirectory: string): Promise<{ path: string; remove(): Promise<void> }>
   /** The agent's listing arguments when its session storage must live in a disposable folder. */

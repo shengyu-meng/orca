@@ -139,6 +139,13 @@ export const AGENT_SESSION_SETUP_COMMANDS = [
     installCommand: 'curl -fsSL https://qoder.com.cn/install | bash',
     windowsInstallScript: 'https://qoder.com.cn/install.ps1'
   },
+  {
+    agent: 'minimax-code',
+    loginCommand: ['mcode', 'login'],
+    remoteLoginCommand: ['mcode', 'login', '--no-browser'],
+    installCommand: 'curl -fsSL https://filecdn.minimax.chat/public/install.sh | bash',
+    windowsInstallScript: 'https://filecdn.minimax.chat/public/install.ps1'
+  },
   // An `agy` login signs in only chats on agy's own home (`system`); Orca's homes keep their own.
   {
     agent: 'antigravity',
